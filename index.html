@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albinuta Shop - Familie de Apicultori din Brașov</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Analogous Color Scheme - Honey-Earthy Palette */
+            --honey-gold: #D4A574;
+            --honey-amber: #C89B5E;
+            --warm-earth: #B08968;
+            --deep-earth: #7F5539;
+            --terracotta: #9C6644;
+            
+            /* Complementary accents */
+            --sage-green: #8B9A7C;
+            --moss: #6B7A5D;
+            
+            /* Neutrals derived from palette */
+            --cream: #F3EDE3;
+            --warm-white: #FAF6F0;
+            --sand: #E8DCC8;
+            --dark-chocolate: #3E2F28;
+            --soft-shadow: rgba(127, 85, 57, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background: var(--cream);
+            color: var(--dark-chocolate);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--warm-white);
+            padding: 1.3rem 6%;
+            box-shadow: 0 2px 20px var(--soft-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--honey-gold);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .logo-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--deep-earth);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--moss);
+            font-weight: 400;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--honey-amber);
+        }
+
+        .cart-button {
+            background: var(--honey-gold);
+            color: var(--dark-chocolate);
+            padding: 0.65rem 1.6rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 3px 12px rgba(212, 165, 116, 0.3);
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .cart-button:hover {
+            background: var(--honey-amber);
+            color: var(--dark-chocolate);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--terracotta);
+            color: var(--warm-white);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #D4A574 0%, #C89B5E 50%, #B08968 100%);
+            padding: 7rem 6%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(250, 246, 240, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(127, 85, 57, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: var(--dark-chocolate);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--deep-earth);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--warm-earth);
+            color: var(--warm-white);
+            padding: 1.1rem 2.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(127, 85, 57, 0.25);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(127, 85, 57, 0.35);
+            background: var(--deep-earth);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .honey-jar {
+            font-size: 13rem;
+            animation: sway 4s ease-in-out infinite;
+            filter: drop-shadow(0 15px 30px rgba(127, 85, 57, 0.2));
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        /* Despre Section */
+        .despre {
+            padding: 5rem 6%;
+            background: var(--warm-white);
+        }
+
+        .despre-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .despre h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--deep-earth);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .despre p {
+            font-size: 1.1rem;
+            color: var(--dark-chocolate);
+            opacity: 0.85;
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 6%;
+            background: var(--cream);
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--deep-earth);
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--sand);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            border-color: var(--honey-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(127, 85, 57, 0.15);
+        }
+
+        .contact-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            color: var(--dark-chocolate);
+        }
+
+        .contact-item a {
+            color: var(--honey-amber);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--terracotta);
+        }
+
+        /* Story Section */
+        .story {
+            padding: 7rem 6%;
+            background: var(--warm-white);
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .story-badge {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--terracotta);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .story h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            color: var(--deep-earth);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .story-intro {
+            font-size: 1.15rem;
+            color: var(--dark-chocolate);
+            opacity: 0.85;
+            max-width: 850px;
+            margin: 0 auto;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: var(--cream);
+            border-radius: 15px;
+            border: 2px solid var(--honey-gold);
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+
+        .phone-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--honey-gold);
+            margin-top: 1rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 6rem 6% 4rem;
+            background: var(--cream);
+        }
+
+        .categories h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--deep-earth);
+            margin-bottom: 3.5rem;
+            font-weight: 700;
+        }
+
+        .category-tabs {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--warm-white);
+            color: var(--terracotta);
+            border: 2px solid var(--sand);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            background: var(--sand);
+            border-color: var(--honey-gold);
+        }
+
+        .tab-btn.active {
+            background: var(--honey-gold);
+            color: var(--dark-chocolate);
+            border-color: var(--honey-gold);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 3rem 6% 7rem;
+            background: var(--cream);
+        }
+
+        .product-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px var(--soft-shadow);
+            border: 1px solid var(--sand);
+            display: none;
+        }
+
+        .product-card.active {
+            display: block;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(127, 85, 57, 0.2);
+            border-color: var(--honey-amber);
+        }
+
+        .product-image-container {
+            height: 240px;
+            background: linear-gradient(135deg, #D4A574 0%, #C89B5E 50%, #B08968 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(250, 246, 240, 0.3) 0%, transparent 60%);
+            animation: rotate 12s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .product-icon {
+            font-size: 5.5rem;
+            position: relative;
+            z-index: 10;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .product-details {
+            padding: 2rem;
+        }
+
+        .product-category {
+            color: var(--sage-green);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            color: var(--deep-earth);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .product-description {
+            font-size: 0.92rem;
+            color: var(--dark-chocolate);
+            opacity: 0.75;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--sand);
+        }
+
+        .product-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--honey-amber);
+        }
+
+        .add-btn {
+            background: var(--sage-green);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .add-btn:hover {
+            background: var(--moss);
+            transform: scale(1.03);
+        }
+
+        /* Special Section */
+        .special-section {
+            padding: 2.75rem 6%;
+            background: linear-gradient(135deg, var(--warm-earth) 0%, var(--terracotta) 100%);
+            color: var(--warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-section::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -15%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(250, 246, 240, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .special-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .special-container h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.46rem;
+            margin-bottom: 0.69rem;
+            color: var(--warm-white);
+        }
+
+        .special-container p {
+            font-size: 1.18rem;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 0.69rem;
+        }
+
+        .special-phone {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--honey-gold);
+            margin-top: 0.92rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .special-phone a {
+            color: var(--honey-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .special-phone a:hover {
+            color: var(--warm-white);
+        }
+
+        .contact-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            align-items: center;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item-inline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--honey-gold);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .contact-item-inline:nth-child(1) {
+            text-align: right;
+            font-size: 1.15rem;
+        }
+
+        .contact-item-inline:nth-child(2) {
+            text-align: center;
+        }
+
+        .contact-item-inline:nth-child(3) {
+            text-align: left;
+        }
+
+        .contact-item-inline a {
+            color: var(--honey-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-inline a:hover {
+            color: var(--warm-white);
+        }
+
+        @media (max-width: 968px) {
+            .contact-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-item-inline:nth-child(1),
+            .contact-item-inline:nth-child(2),
+            .contact-item-inline:nth-child(3) {
+                text-align: center;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-earth);
+            color: var(--cream);
+            padding: 0.88rem 6%;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.29rem;
+            margin-bottom: 0.26rem;
+            color: var(--honey-gold);
+        }
+
+        .footer-content p {
+            opacity: 0.85;
+            margin-bottom: 0.13rem;
+            font-size: 1.02rem;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(62, 47, 40, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-modal-content {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(127, 85, 57, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.8rem;
+            right: 1.8rem;
+            background: var(--sand);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: var(--honey-amber);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .cart-modal-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--deep-earth);
+            margin-bottom: 2.5rem;
+        }
+
+        .cart-items-list {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.3rem;
+            background: var(--cream);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--sand);
+        }
+
+        .cart-item-details h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--deep-earth);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--honey-amber);
+            font-size: 1.05rem;
+        }
+
+        .remove-btn {
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .remove-btn:hover {
+            background: var(--deep-earth);
+        }
+
+        .cart-summary {
+            border-top: 2px solid var(--honey-gold);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .cart-total h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-earth);
+        }
+
+        .total-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--honey-gold);
+        }
+
+        .checkout-button {
+            width: 100%;
+            background: var(--sage-green);
+            color: white;
+            border: none;
+            padding: 1.3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-button:hover {
+            background: var(--moss);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 122, 93, 0.3);
+        }
+
+        .checkout-form {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--sand);
+        }
+
+        .checkout-form.active {
+            display: block;
+        }
+
+        .checkout-form h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-earth);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-field {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-weight: 600;
+            color: var(--deep-earth);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-family: 'Nunito Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--dark-chocolate);
+            background: var(--warm-white);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--honey-gold);
+        }
+
+        .form-field textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            background: var(--honey-gold);
+            color: var(--dark-chocolate);
+            border: none;
+            padding: 1.3rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-order-btn:hover {
+            background: var(--honey-amber);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .back-to-cart-btn {
+            width: 100%;
+            background: var(--sand);
+            color: var(--deep-earth);
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.8rem;
+        }
+
+        .back-to-cart-btn:hover {
+            background: var(--light-beige);
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--dark-chocolate);
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h2 {
+                font-size: 2.8rem;
+            }
+
+            .honey-jar {
+                font-size: 9rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .contact-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-item-inline:nth-child(1),
+            .contact-item-inline:nth-child(2),
+            .contact-item-inline:nth-child(3) {
+                text-align: center;
+            }
+
+            .contact-item-inline:nth-child(1) {
+                font-size: 1.3rem;
+            }
+
+            .despre {
+                padding: 4rem 6%;
+            }
+
+            .special-section {
+                padding: 2.5rem 6%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-text h1 {
+                font-size: 1.4rem;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .cart-button {
+                padding: 0.5rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .despre h2,
+            .contact h2,
+            .special-container h2 {
+                font-size: 2rem;
+            }
+
+            .contact-item-inline {
+                font-size: 1.1rem;
+            }
+
+            .contact-item-inline:nth-child(1) {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🐝</div>
+                <div class="logo-text">
+                    <h1>Albinuta Shop</h1>
+                    <p>Familie de Apicultori</p>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#acasa">Acasă</a></li>
+                <li><a href="#produse">Produse</a></li>
+                <li><a href="#despre">Despre</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="cart-button" id="openCart">
+                    🛒 Coș
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="acasa">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h2>O Familie de Apicultori</h2>
+                <p>Practicăm apicultura de peste 25 de ani, continuând pasiunea moștenită de la tata. Îngrijim cu atenție fiecare stup pentru a aduce pe masa voastră produse apicole naturale, sănătoase și de calitate, direct de la producător.</p>
+                <a href="#produse" class="hero-btn">Descoperă Produsele</a>
+            </div>
+            <div class="hero-image">
+                <div class="honey-jar">🍯</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="produse">
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="miere">Miere Naturală</button>
+            <button class="tab-btn" data-category="apicole">Produse Apicole</button>
+            <button class="tab-btn" data-category="preparate">Preparate cu Miere</button>
+            <button class="tab-btn" data-category="marturii">Mărturii Evenimente</button>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="product-grid">
+            <!-- Miere Naturală -->
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🌼</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere de Salcâm</h3>
+                    <p class="product-description">Miere fină și delicată, cu proprietăți terapeutice. Ideală pentru sistemul digestiv.</p>
+                    <div class="product-footer">
+                        <span class="product-price">35 lei</span>
+                        <button class="add-btn" data-name="Miere de Salcâm" data-price="35">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🌿</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere de Coriandru</h3>
+                    <p class="product-description">Aromă specifică și proprietăți digestive. Bogată în antioxidanți și substanțe nutritive.</p>
+                    <div class="product-footer">
+                        <span class="product-price">38 lei</span>
+                        <button class="add-btn" data-name="Miere de Coriandru" data-price="38">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🌸</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere Polifloră</h3>
+                    <p class="product-description">Amestec natural de nectaruri din multiple flori. Bogată în vitamine, minerale și enzime.</p>
+                    <div class="product-footer">
+                        <span class="product-price">32 lei</span>
+                        <button class="add-btn" data-name="Miere Polifloră" data-price="32">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🍃</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere de Tei</h3>
+                    <p class="product-description">Recomandată pentru răceală și afecțiuni respiratorii. Aromă intensă.</p>
+                    <div class="product-footer">
+                        <span class="product-price">40 lei</span>
+                        <button class="add-btn" data-name="Miere de Tei" data-price="40">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🌻</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere de Rapiță</h3>
+                    <p class="product-description">Cristalizare fină, culoare deschisă. Benefică pentru metabolism și energie.</p>
+                    <div class="product-footer">
+                        <span class="product-price">30 lei</span>
+                        <button class="add-btn" data-name="Miere de Rapiță" data-price="30">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="miere">
+                <div class="product-image-container">
+                    <div class="product-icon">🌲</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Miere Naturală</div>
+                    <h3 class="product-name">Miere de Mană</h3>
+                    <p class="product-description">Miere de pădure cu proprietăți excepționale. Culoare închisă și gust complex.</p>
+                    <div class="product-footer">
+                        <span class="product-price">45 lei</span>
+                        <button class="add-btn" data-name="Miere de Mană" data-price="45">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produse Apicole -->
+            <div class="product-card active" data-category="apicole">
+                <div class="product-image-container">
+                    <div class="product-icon">✨</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Produse Apicole</div>
+                    <h3 class="product-name">Polen</h3>
+                    <p class="product-description">Sursă naturală de proteine, vitamine și minerale. Stimulează sistemul imunitar.</p>
+                    <div class="product-footer">
+                        <span class="product-price">25 lei</span>
+                        <button class="add-btn" data-name="Polen" data-price="25">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="apicole">
+                <div class="product-image-container">
+                    <div class="product-icon">🥄</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Produse Apicole</div>
+                    <h3 class="product-name">Păstură</h3>
+                    <p class="product-description">Amestec de polen, miere și secreții glandulare. Excelent pentru imunitate și vitalitate.</p>
+                    <div class="product-footer">
+                        <span class="product-price">35 lei</span>
+                        <button class="add-btn" data-name="Păstură" data-price="35">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="apicole">
+                <div class="product-image-container">
+                    <div class="product-icon">👑</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Produse Apicole</div>
+                    <h3 class="product-name">Lăptișor de Matcă</h3>
+                    <p class="product-description">Substanță naturală nutritivă cu proprietăți revitalizante și regenerative excepționale.</p>
+                    <div class="product-footer">
+                        <span class="product-price">50 lei</span>
+                        <button class="add-btn" data-name="Lăptișor de Matcă" data-price="50">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preparate cu Miere -->
+            <div class="product-card active" data-category="preparate">
+                <div class="product-image-container">
+                    <div class="product-icon">🫚</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Preparate cu Miere</div>
+                    <h3 class="product-name">Miere cu Ghimbir</h3>
+                    <p class="product-description">Combinație perfectă pentru imunitate. Proprietăți antiinflamatorii și energizante.</p>
+                    <div class="product-footer">
+                        <span class="product-price">42 lei</span>
+                        <button class="add-btn" data-name="Miere cu Ghimbir" data-price="42">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="preparate">
+                <div class="product-image-container">
+                    <div class="product-icon">🍊</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Preparate cu Miere</div>
+                    <h3 class="product-name">Nectar de Cătină cu Miere</h3>
+                    <p class="product-description">Bogat în vitamina C și antioxidanți. Susține sistemul imunitar și sănătatea pielii.</p>
+                    <div class="product-footer">
+                        <span class="product-price">48 lei</span>
+                        <button class="add-btn" data-name="Nectar de Cătină cu Miere" data-price="48">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="preparate">
+                <div class="product-image-container">
+                    <div class="product-icon">🌱</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Preparate cu Miere</div>
+                    <h3 class="product-name">Miere cu Propolis</h3>
+                    <p class="product-description">Antibiotic natural. Eficient împotriva infecțiilor și în susținerea imunității.</p>
+                    <div class="product-footer">
+                        <span class="product-price">45 lei</span>
+                        <button class="add-btn" data-name="Miere cu Propolis" data-price="45">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="preparate">
+                <div class="product-image-container">
+                    <div class="product-icon">💪</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Preparate cu Miere</div>
+                    <h3 class="product-name">Sănătatea din Stup</h3>
+                    <p class="product-description">Mix complet: miere, lăptișor de matcă, polen, păstură. Toată puterea stupului într-un singur borcan.</p>
+                    <div class="product-footer">
+                        <span class="product-price">65 lei</span>
+                        <button class="add-btn" data-name="Sănătatea din Stup" data-price="65">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mărturii Evenimente -->
+            <div class="product-card active" data-category="marturii">
+                <div class="product-image-container">
+                    <div class="product-icon">💍</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Mărturii Evenimente</div>
+                    <h3 class="product-name">Borcănașe Miere - Nunți</h3>
+                    <p class="product-description">Mărturii elegante pentru nuntă. Borcănașe personalizate cu miere naturală pentru invitați.</p>
+                    <div class="product-footer">
+                        <span class="product-price">12 lei</span>
+                        <button class="add-btn" data-name="Borcănașe Miere - Nunți" data-price="12">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card active" data-category="marturii">
+                <div class="product-image-container">
+                    <div class="product-icon">👶</div>
+                </div>
+                <div class="product-details">
+                    <div class="product-category">Mărturii Evenimente</div>
+                    <h3 class="product-name">Borcănașe Miere - Botezuri</h3>
+                    <p class="product-description">Mărturii dulci pentru botez. Oferă-le invitaților tăi un cadou natural și memorabil.</p>
+                    <div class="product-footer">
+                        <span class="product-price">12 lei</span>
+                        <button class="add-btn" data-name="Borcănașe Miere - Botezuri" data-price="12">Adaugă</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="despre" id="despre">
+        <div class="despre-container">
+            <h2>Despre Noi</h2>
+            <p>Suntem familia Burcă, o familie de apicultori din județul Brașov cu o tradiție de peste 25 de ani, moștenită din tată în fiu.</p>
+            <p>Oferta noastră este destul de variată, având 6 sortimente de miere și diferite preparate pe bază de miere din stupina proprie. Fiecare produs este realizat cu pasiune și dedicare, respectând metodele tradiționale de apicultură.</p>
+        </div>
+    </section>
+
+    <section class="special-section" id="contact">
+        <div class="special-container">
+            <h2>🐝 Tradiție și Calitate</h2>
+            <p>Produsele noastre sunt 100% naturale, pregătite cu grijă, pentru că sănătatea voastră contează la fel de mult ca a noastră.</p>
+            <p>Pentru comenzi personalizate, cantități mari sau mărturii pentru evenimente, nu ezitați să ne contactați.</p>
+            <div class="contact-row">
+                <div class="contact-item-inline">albinutashop05@gmail.com</div>
+                <div class="contact-item-inline">0747 623 649</div>
+                <div class="contact-item-inline">@Albinuta_shop</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>🐝</div>
+            <h3>Albinuta Shop</h3>
+            <p>Familie de Apicultori din Brașov</p>
+            <p>Peste 25 de ani de experiență în apicultură</p>
+            <p>© 2026 Albinuta Shop. Produse 100% naturale din stupina proprie.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <button class="close-modal" id="closeCart">✕</button>
+            <h2>Coșul Tău</h2>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="cart-summary" id="cartSummary">
+                <div class="cart-total">
+                    <h3>Total:</h3>
+                    <span class="total-amount" id="totalAmount">0 lei</span>
+                </div>
+                <button class="checkout-button" id="checkoutBtn">Trimite Comanda</button>
+            </div>
+            
+            <!-- Checkout Form -->
+            <div class="checkout-form" id="checkoutForm">
+                <h3>Detalii Comandă</h3>
+                <form id="orderForm">
+                    <div class="form-field">
+                        <label for="name">Nume</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="address">Adresă</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="phone">Telefon</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="details">Detalii</label>
+                        <textarea id="details" name="details" placeholder="Mențiuni speciale pentru comandă..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-order-btn">Finalizează Comanda</button>
+                    <button type="button" class="back-to-cart-btn" id="backToCart">Înapoi la Coș</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Shopping Cart
+        let cart = [];
+
+        function updateCartUI() {
+            const badge = document.getElementById('cartBadge');
+            const itemsList = document.getElementById('cartItemsList');
+            const totalAmount = document.getElementById('totalAmount');
+
+            badge.textContent = cart.length;
+
+            if (cart.length === 0) {
+                itemsList.innerHTML = '<div class="empty-cart-message"><p>Coșul tău este gol</p></div>';
+                totalAmount.textContent = '0 lei';
+                return;
+            }
+
+            let total = 0;
+            itemsList.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <span class="cart-item-price">${item.price} lei</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Șterge</button>
+                    </div>
+                `;
+            }).join('');
+
+            totalAmount.textContent = `${total} lei`;
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // Add to cart buttons
+        document.querySelectorAll('.add-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const name = e.target.dataset.name;
+                const price = parseInt(e.target.dataset.price);
+                addToCart(name, price);
+                
+                e.target.textContent = 'Adăugat!';
+                setTimeout(() => {
+                    e.target.textContent = 'Adaugă';
+                }, 1000);
+            });
+        });
+
+        // Cart modal
+        document.getElementById('openCart').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('cartModal').classList.add('active');
+        });
+
+        document.getElementById('closeCart').addEventListener('click', () => {
+            document.getElementById('cartModal').classList.remove('active');
+        });
+
+        document.getElementById('cartModal').addEventListener('click', (e) => {
+            if (e.target.id === 'cartModal') {
+                document.getElementById('cartModal').classList.remove('active');
+            }
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Coșul tău este gol!');
+                return;
+            }
+            // Show checkout form, hide cart summary
+            document.getElementById('cartSummary').style.display = 'none';
+            document.getElementById('checkoutForm').classList.add('active');
+        });
+
+        // Back to cart button
+        document.getElementById('backToCart').addEventListener('click', () => {
+            document.getElementById('cartSummary').style.display = 'block';
+            document.getElementById('checkoutForm').classList.remove('active');
+        });
+
+        // Order form submission
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const address = document.getElementById('address').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const details = document.getElementById('details').value;
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const items = cart.map(item => `${item.name} - ${item.price} lei`).join('\n');
+            
+            // Create email body
+            const subject = encodeURIComponent('Comandă Nouă - Albinuta Shop');
+            const body = encodeURIComponent(
+                `COMANDĂ NOUĂ\n\n` +
+                `PRODUSE:\n${items}\n\n` +
+                `TOTAL: ${total} lei\n\n` +
+                `DETALII CLIENT:\n` +
+                `Nume: ${name}\n` +
+                `Adresă: ${address}\n` +
+                `Telefon: ${phone}\n` +
+                `Email: ${email}\n` +
+                `${details ? 'Detalii: ' + details : ''}`
+            );
+            
+            // Open email client
+            window.location.href = `mailto:albinutashop05@gmail.com?subject=${subject}&body=${body}`;
+            
+            // Show confirmation
+            alert(`Mulțumim pentru comandă!\n\nVă vom contacta în curând pentru confirmarea comenzii.\n\nTotal: ${total} lei`);
+            
+            // Reset form and cart
+            document.getElementById('orderForm').reset();
+            cart = [];
+            updateCartUI();
+            document.getElementById('cartModal').classList.remove('active');
+            document.getElementById('cartSummary').style.display = 'block';
+            document.getElementById('checkoutForm').classList.remove('active');
+        });
+
+        // Category filtering
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        // Show only miere products on page load
+        productCards.forEach(card => {
+            if (card.dataset.category === 'miere') {
+                card.classList.add('active');
+            } else {
+                card.classList.remove('active');
+            }
+        });
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.category;
+                
+                // Update active tab
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter products
+                productCards.forEach(card => {
+                    if (card.dataset.category === category) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize
+        updateCartUI();
+    </script>
+</body>
+</html>
